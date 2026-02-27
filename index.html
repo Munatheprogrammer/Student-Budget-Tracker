@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BudgetMe — Student Finance Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <div class="logo">₦$</div>
+      <div>
+        <h1>BudgetMe</h1>
+        <p>Your money, your future 🚀</p>
+      </div>
+    </div>
+    <div class="currency-toggle">
+      <button class="curr-btn active" id="btnNGN" onclick="setCurrency('NGN')">₦ NGN</button>
+      <button class="curr-btn" id="btnUSD" onclick="setCurrency('USD')">$ USD</button>
+    </div>
+  </header>
+
+  <div class="summary-strip">
+    <div class="sum-card green">
+      <div class="sum-icon">💰</div>
+      <div><span class="sum-label">Income</span><span class="sum-val" id="sumIncome">₦0.00</span></div>
+    </div>
+    <div class="sum-card red">
+      <div class="sum-icon">💸</div>
+      <div><span class="sum-label">Expenses</span><span class="sum-val" id="sumExpenses">₦0.00</span></div>
+    </div>
+    <div class="sum-card blue">
+      <div class="sum-icon">⚖️</div>
+      <div><span class="sum-label">Balance</span><span class="sum-val" id="sumBalance">₦0.00</span></div>
+    </div>
+    <div class="sum-card purple">
+      <div class="sum-icon">🏦</div>
+      <div><span class="sum-label">Total Saved</span><span class="sum-val" id="sumSaved">₦0.00</span></div>
+    </div>
+  </div>
+
+  <div class="tabs-bar">
+    <button class="tab active" id="tabIncome"   onclick="switchTab('income')">💰 Income</button>
+    <button class="tab"        id="tabExpenses" onclick="switchTab('expenses')">💸 Expenses</button>
+    <button class="tab"        id="tabGoals"    onclick="switchTab('goals')">🎯 Goals</button>
+    <button class="tab"        id="tabChart"    onclick="switchTab('chart')">📊 Chart</button>
+  </div>
+
+  <main>
+
+    <!-- INCOME -->
+    <div class="panel active" id="tab-income">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-top green-top"><h2>Add Income 💰</h2><p>Record money coming in</p></div>
+          <div class="card-body">
+            <div class="field"><label>Description</label><input type="text" id="incDesc" placeholder="e.g. Monthly allowance from mum"/></div>
+            <div class="field"><label>Amount</label><div class="amt-row"><span id="incSym">₦</span><input type="number" id="incAmt" placeholder="0.00" min="0"/></div></div>
+            <div class="field">
+              <label>Category</label>
+              <div class="pills" id="incCats">
+                <button class="pill active" data-cat="allowance">💰 Allowance</button>
+                <button class="pill" data-cat="scholarship">🎓 Scholarship</button>
+                <button class="pill" data-cat="freelance">💻 Freelance</button>
+                <button class="pill" data-cat="gift">🎁 Gift</button>
+                <button class="pill" data-cat="business">🛍️ Business</button>
+                <button class="pill" data-cat="part-time">👷 Part-time Job</button>
+                <button class="pill" data-cat="investment">📈 Investment</button>
+                <button class="pill" data-cat="refund">↩️ Refund</button>
+                <button class="pill" data-cat="other-in">📦 Other</button>
+              </div>
+            </div>
+            <div class="field"><label>Date</label><input type="date" id="incDate"/></div>
+            <button class="action-btn green-btn" onclick="addIncome()">+ Add Income</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="list-header"><h2>Income History</h2><span class="badge green-badge" id="incCount">0 entries</span></div>
+          <div class="tx-list" id="incomeList"><div class="empty"><div class="empty-emoji">💰</div><p>No income yet.<br/>Add your first one!</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPENSES -->
+    <div class="panel" id="tab-expenses">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-top red-top"><h2>Add Expense 💸</h2><p>Record money going out</p></div>
+          <div class="card-body">
+            <div class="field"><label>Description</label><input type="text" id="expDesc" placeholder="e.g. Lunch at the canteen"/></div>
+            <div class="field"><label>Amount</label><div class="amt-row"><span id="expSym">₦</span><input type="number" id="expAmt" placeholder="0.00" min="0"/></div></div>
+            <div class="field">
+              <label>Category</label>
+              <div class="pills" id="expCats">
+                <button class="pill active" data-cat="food">🍔 Food</button>
+                <button class="pill" data-cat="transport">🚌 Transport</button>
+                <button class="pill" data-cat="rent">🏠 Rent</button>
+                <button class="pill" data-cat="education">📚 Books/Fees</button>
+                <button class="pill" data-cat="data">📱 Data/Airtime</button>
+                <button class="pill" data-cat="clothing">👗 Clothing</button>
+                <button class="pill" data-cat="health">💊 Health</button>
+                <button class="pill" data-cat="entertainment">🎬 Fun/Outings</button>
+                <button class="pill" data-cat="groceries">🛒 Groceries</button>
+                <button class="pill" data-cat="salon">💅 Salon/Grooming</button>
+                <button class="pill" data-cat="church">⛪ Church/Tithe</button>
+                <button class="pill" data-cat="electricity">💡 Electricity</button>
+                <button class="pill" data-cat="water">💧 Water</button>
+                <button class="pill" data-cat="laundry">👕 Laundry</button>
+                <button class="pill" data-cat="snacks">🍭 Snacks</button>
+                <button class="pill" data-cat="drinks">🥤 Drinks</button>
+                <button class="pill" data-cat="gifts-out">🎁 Gifts Given</button>
+                <button class="pill" data-cat="printing">🖨️ Printing</button>
+                <button class="pill" data-cat="subscription">📺 Subscriptions</button>
+                <button class="pill" data-cat="makeup">💄 Makeup/Skincare</button>
+                <button class="pill" data-cat="sport">🏋️ Sport/Fitness</button>
+                <button class="pill" data-cat="other-out">📦 Other</button>
+              </div>
+            </div>
+            <div class="field"><label>Date</label><input type="date" id="expDate"/></div>
+            <button class="action-btn red-btn" onclick="addExpense()">+ Add Expense</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="list-header"><h2>Expense History</h2><span class="badge red-badge" id="expCount">0 entries</span></div>
+          <div class="tx-list" id="expenseList"><div class="empty"><div class="empty-emoji">💸</div><p>No expenses yet.<br/>Add your first one!</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GOALS -->
+    <div class="panel" id="tab-goals">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-top purple-top"><h2>New Goal 🎯</h2><p>What are you saving towards?</p></div>
+          <div class="card-body">
+            <div class="field"><label>Goal name</label><input type="text" id="goalName" placeholder="e.g. New Laptop 💻"/></div>
+            <div class="field"><label>Target amount</label><div class="amt-row"><span id="goalSym">₦</span><input type="number" id="goalTarget" placeholder="0.00" min="0"/></div></div>
+            <div class="field">
+              <label>Pick an icon</label>
+              <div class="pills" id="emojiPills">
+                <button class="pill active emoji-pill" data-emoji="🎯">🎯</button>
+                <button class="pill emoji-pill" data-emoji="💻">💻</button>
+                <button class="pill emoji-pill" data-emoji="📱">📱</button>
+                <button class="pill emoji-pill" data-emoji="✈️">✈️</button>
+                <button class="pill emoji-pill" data-emoji="👗">👗</button>
+                <button class="pill emoji-pill" data-emoji="🏠">🏠</button>
+                <button class="pill emoji-pill" data-emoji="🎓">🎓</button>
+                <button class="pill emoji-pill" data-emoji="💍">💍</button>
+                <button class="pill emoji-pill" data-emoji="🚗">🚗</button>
+                <button class="pill emoji-pill" data-emoji="📚">📚</button>
+                <button class="pill emoji-pill" data-emoji="💄">💄</button>
+                <button class="pill emoji-pill" data-emoji="🏋️">🏋️</button>
+                <button class="pill emoji-pill" data-emoji="🎵">🎵</button>
+                <button class="pill emoji-pill" data-emoji="💊">💊</button>
+              </div>
+            </div>
+            <div class="field"><label>Deadline (optional)</label><input type="date" id="goalDeadline"/></div>
+            <button class="action-btn purple-btn" onclick="addGoal()">+ Create Goal</button>
+            <div class="info-note">💡 Adding savings to a goal <strong>deducts from your balance</strong> automatically!</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="list-header"><h2>My Goals 🏆</h2><span class="badge purple-badge" id="goalCount">0 goals</span></div>
+          <div class="goals-list" id="goalsList"><div class="empty"><div class="empty-emoji">🎯</div><p>No goals yet.<br/>Dream big, start saving!</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHART -->
+    <div class="panel" id="tab-chart">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-body">
+            <h2 class="section-title">Spending Breakdown 📊</h2>
+            <p class="section-sub">See exactly where your money goes</p>
+            <div class="donut-wrap">
+              <canvas id="donutChart"></canvas>
+              <div class="donut-center"><span id="chartTotal">₦0</span><span>total spent</span></div>
+            </div>
+            <div class="chart-legend" id="chartLegend"></div>
+            <div class="no-data" id="noChart"><div class="empty-emoji">📊</div><p>Add expenses to see your chart!</p></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <h2 class="section-title">Financial Summary 📈</h2>
+            <div class="stat-rows" id="statRows"></div>
+            <div class="tip-card" id="tipCard"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer><p>Built with ❤️ by <span>Mirabel Agu</span> · CS Student @ ESUT · Data saved in your browser</p></footer>
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
